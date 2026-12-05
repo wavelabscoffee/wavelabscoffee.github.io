@@ -81,7 +81,7 @@
   <div class="slots">
     <div class="slot">
       <div class="day">🎄 크리스마스 크로플 와인 세트</div>
-      <div class="when">12/24(목) 저녁 · 12/25(금) 하루 종일</div>
+      <div class="when">12/24(목) 저녁 · 12/25(금) 하루 종일 · 2시간씩</div>
       <div class="price"><small>2인</small>36,900원</div>
       <div class="more">생딸기 크로플 1 + 와인 2잔<br>와인 대신 다른 음료로 바꿀 수 있어요 · 2시간 이용</div>
       <button class="btn" type="button" data-pick="xmas">크리스마스 예약하기</button>
@@ -89,7 +89,7 @@
     <div class="slot">
       <div class="day">🌅 새해 첫 해돋이</div>
       <div class="when">1/1(금) 07:00 입장 · 해 뜨는 시각 07:45경</div>
-      <div class="price"><small>1인</small>10,000원</div>
+      <div class="price"><small>1인</small>15,000원</div>
       <div class="more">입장권 · 음료는 1인 1잔 따로 주문(메뉴 가격)<br>선착순 30명 · 크로플 브런치 미리 주문 가능</div>
       <button class="btn" type="button" data-pick="sun">해돋이 예약하기</button>
     </div>
@@ -103,6 +103,7 @@
     <div class="field"><span class="lab">인원</span>
       <div class="step"><button type="button" id="pMinus" aria-label="한 명 줄이기">−</button><output id="pOut">2명</output><button type="button" id="pPlus" aria-label="한 명 늘리기">+</button></div>
     </div>
+    <div class="field" id="zoneField"><span class="lab">원하는 자리</span><div class="chips" id="zoneChips"></div></div>
     <div class="field" id="drinkField"><span class="lab">세트 음료</span><div class="chips" id="drinkChips"></div></div>
     <div class="field" id="brField"><span class="lab">크로플 브런치 미리 주문 (선택)</span>
       <div class="step"><button type="button" id="bMinus" aria-label="하나 줄이기">−</button><output id="bOut">0개</output><button type="button" id="bPlus" aria-label="하나 늘리기">+</button></div>
@@ -121,6 +122,7 @@
     <h2>이용 안내</h2>
     <ul class="info">
       <li>주차 2시간 무료 (건물 내 다른 상가에서 등록하신 경우 최대 1시간만 추가 가능)</li>
+      <li>창가 자리는 먼저 신청한 순서로 드리고, 자리가 다 차면 다른 쪽 자리로 안내드려요</li>
       <li>예약 시간 15분이 지나면 자리가 풀려요</li>
       <li>광교 SK뷰레이크타워 A동 37층 3715호 (수원시 영통구 법조로 25)</li>
     </ul>
@@ -145,13 +147,14 @@
   var TEL='01084068985';
   var K={
     xmas:{name:'크리스마스 크로플 와인 세트',min:2,max:8,step:2,
-      times:['12/24(목) 17:00','12/24(목) 19:30','12/25(금) 12:00','12/25(금) 14:30','12/25(금) 17:00','12/25(금) 19:30']},
+      times:['12/24(목) 17:00 노을','12/24(목) 19:30','12/25(금) 11:30','12/25(금) 14:00','12/25(금) 16:30 노을','12/25(금) 19:00','12/25(금) 21:15']},
     sun:{name:'새해 첫 해돋이',min:1,max:8,step:1,times:['1/1(금) 07:00 입장']}
   };
+  var ZONE=['원천호수 창가','신대호수 창가','상관없어요'];
   var DRINK=['와인 2잔','와인 1 + 다른 음료 1','다른 음료 2잔'];
   var q=new URLSearchParams(location.search);
   var SRC=(q.get('s')||'연말이벤트페이지').slice(0,40), TEST=q.get('t')==='1';
-  var st={kind:'xmas',time:'',people:2,drink:DRINK[0],br:0,busy:{}};
+  var st={kind:'xmas',time:'',zone:ZONE[2],people:2,drink:DRINK[0],br:0,busy:{}};
   var $=function(id){return document.getElementById(id)};
   function won(n){return n.toLocaleString('ko-KR')+'원'}
   function chip(t,on,dis,fn){var b=document.createElement('button');b.type='button';b.className='chip'+(on?' on':'');b.textContent=t;b.disabled=!!dis;if(!dis)b.addEventListener('click',fn);return b}
@@ -159,7 +162,7 @@
   function log(d){if(TEST)return;try{fetch(SB,{method:'POST',keepalive:true,headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id:'qr-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),kind:'qr',data:d})}).catch(function(){})}catch(e){}}
   function total(){
     if(st.kind==='xmas') return {t:(st.people/2)*36900, s:'세트 '+(st.people/2)+'개 ('+st.people+'명)'};
-    return {t:st.people*10000+st.br*15800, s:'입장권 '+st.people+'명'+(st.br?' + 브런치 '+st.br+'개':'')};
+    return {t:st.people*15000+st.br*15800, s:'입장권 '+st.people+'명'+(st.br?' + 브런치 '+st.br+'개':'')};
   }
   function render(){
     var c=K[st.kind];
@@ -171,6 +174,7 @@
     $('pOut').textContent=st.people+'명';
     $('drinkField').style.display=st.kind==='xmas'?'':'none';
     $('brField').style.display=st.kind==='sun'?'':'none';
+    fill($('zoneChips'),ZONE.map(function(z){return chip(z,st.zone===z,false,function(){st.zone=z;render()})}));
     fill($('drinkChips'),DRINK.map(function(d){return chip(d,st.drink===d,false,function(){st.drink=d;render()})}));
     $('bOut').textContent=st.br+'개';
     var tt=total();
@@ -190,8 +194,8 @@
     if(!st.time)e='시간을 골라 주세요';else if(!nm)e='이름을 적어 주세요';else if(!$('agree').checked)e='안내에 동의해 주세요';
     $('err').textContent=e;if(e)return;
     var c=K[st.kind],tt=total(),memo=$('memo').value.trim();
-    var text='[웨이브랩스 37F 예약 신청]\n'+c.name+'\n'+st.time+' · '+tt.s+(st.kind==='xmas'?'\n음료: '+st.drink:'')+'\n예상 금액 '+won(tt.t)+(st.kind==='sun'?' (+음료 1인 1잔)':'')+'\n이름: '+nm+(memo?'\n요청: '+memo:'');
-    log({src:'연말예약신청',from:SRC,kind:st.kind,time:st.time,people:st.people,br:st.br});
+    var text='[웨이브랩스 37F 예약 신청]\n'+c.name+'\n'+st.time+' · '+tt.s+(st.kind==='xmas'?'\n음료: '+st.drink:'')+'\n예상 금액 '+won(tt.t)+(st.kind==='sun'?' (+음료 1인 1잔)':'')+'\n자리: '+st.zone+'\n이름: '+nm+(memo?'\n요청: '+memo:'');
+    log({src:'연말예약신청',from:SRC,kind:st.kind,time:st.time,zone:st.zone,people:st.people,br:st.br});
     var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
     if(ios||/Android/i.test(ua)){location.href='sms:'+TEL+(ios?'&':'?')+'body='+encodeURIComponent(text);setTimeout(function(){openSheet(text)},800)}else openSheet(text);
   });
