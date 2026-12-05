@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>웨이브랩스 37F 크리스마스 · 새해 해돋이 예약</title>
+<meta property="og:title" content="웨이브랩스 37F 크리스마스 · 새해 해돋이 예약">
+<meta property="og:description" content="37층 호수뷰에서 크리스마스 크로플 와인 세트 · 1/1 해돋이">
+<meta property="og:image" content="https://wavelabscoffee.github.io/event/hero.jpg">
+<link rel="icon" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{--brand:#20769B;--brand2:#0B5F84;--bg:#F4F6F8;--card:#fff;--ink:#15212B;--dim:#63737F;--line:#E4E9ED;--head:#EDEFF2;--off-ink:rgba(21,33,43,.38);--bad-ink:#C0392B;--shade:rgba(21,33,43,.45);--pad:16px;--wrap:640px}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;-webkit-text-size-adjust:100%}
+  button,input,textarea{font-family:inherit}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:16px var(--pad) 48px}
+  .top{display:flex;align-items:center;gap:12px;margin:4px 0 24px}
+  .top img{width:40px;height:40px;border-radius:10px}
+  .top b{display:block;font-size:16px;font-weight:800}
+  .top span{display:block;font-size:12.5px;color:var(--dim);margin-top:2px}
+  h1{font-size:26px;line-height:1.3;margin:0 0 8px;font-weight:800;letter-spacing:-.3px}
+  .sub{font-size:15px;color:var(--dim);margin:0 0 20px;line-height:1.5}
+  .slots{display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:520px){.slots{grid-template-columns:1fr 1fr}}
+  .slot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 16px 16px;display:flex;flex-direction:column}
+  .slot .day{font-size:16px;font-weight:800;color:var(--brand2)}
+  .slot .when{font-size:13px;color:var(--dim);margin-top:4px}
+  .slot .price{font-size:30px;font-weight:800;margin:16px 0 4px;letter-spacing:-.5px}
+  .slot .price small{font-size:15px;font-weight:700;color:var(--dim);margin-right:8px;letter-spacing:0}
+  .slot .more{font-size:13.5px;color:var(--dim);margin-bottom:16px;line-height:1.5;flex:1}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:12px;border:0;background:var(--brand);color:var(--card);font-size:16px;font-weight:700;cursor:pointer;touch-action:manipulation;text-decoration:none}
+  .btn.ghost{background:var(--card);color:var(--brand2);border:1px solid var(--line);margin-top:8px}
+  .note{font-size:13px;color:var(--dim);margin:12px 2px 0;line-height:1.5}
+  .photos{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px calc(-1 * var(--pad)) 0;padding:0 var(--pad);-webkit-overflow-scrolling:touch}
+  .photos img{height:220px;width:auto;border-radius:14px;flex:none;scroll-snap-align:start;object-fit:cover;background:var(--head)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 16px;margin-top:24px}
+  .card h2{font-size:18px;margin:0 0 16px;font-weight:800}
+  .field{margin-bottom:20px}
+  .lab{display:block;font-size:13.5px;font-weight:700;color:var(--dim);margin-bottom:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px;font-weight:600;cursor:pointer;touch-action:manipulation}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:var(--card)}
+  .chip:disabled{background:var(--head);color:var(--off-ink);cursor:default}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg .chip{min-height:44px;font-size:15px}
+  input[type=text],textarea{display:block;width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+  textarea{min-height:84px;resize:vertical}
+  .step{display:flex;align-items:center;gap:12px}
+  .step button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;font-weight:700;cursor:pointer;touch-action:manipulation}
+  .step output{min-width:64px;text-align:center;font-size:18px;font-weight:800}
+  .sum{background:var(--head);border-radius:12px;padding:16px;margin:4px 0 16px}
+  .sum .l1{font-size:14.5px;font-weight:700;line-height:1.5}
+  .sum .l2{font-size:24px;font-weight:800;margin-top:6px;letter-spacing:-.3px}
+  .sum .l3{font-size:12.5px;color:var(--dim);margin-top:4px;line-height:1.5}
+  .agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;margin:0 0 12px;cursor:pointer}
+  .agree input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--brand)}
+  .err{color:var(--bad-ink);font-size:13px;min-height:18px;margin:0 0 8px}
+  .small{font-size:12.5px;color:var(--dim);text-align:center;margin:10px 0 0;line-height:1.5}
+  .info{margin:0;padding:0;list-style:none}
+  .info li{font-size:14.5px;line-height:1.5;padding:12px 0;border-bottom:1px solid var(--line)}
+  .info li:first-child{padding-top:0}
+  .info li:last-child{border-bottom:0;padding-bottom:0}
+  footer{font-size:12.5px;color:var(--dim);text-align:center;margin-top:28px;line-height:1.6}
+  .modal{position:fixed;inset:0;background:var(--shade);display:none;align-items:flex-end;justify-content:center;padding:16px;z-index:10}
+  .modal.show{display:flex}
+  .sheet{background:var(--card);border-radius:16px;padding:20px 16px;width:100%;max-width:520px}
+  .sheet h3{font-size:18px;margin:0 0 8px;font-weight:800}
+  .sheet p{font-size:14.5px;color:var(--dim);margin:0 0 12px;line-height:1.5}
+  .sheet textarea{min-height:170px;font-size:14.5px;background:var(--bg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="../icon-180.png" alt=""><div><b>웨이브랩스 37F</b><span>광교 SK뷰레이크타워 37층</span></div></div>
+  <h1>37층에서 보내는 연말</h1>
+  <p class="sub">크리스마스 크로플 와인 세트 · 새해 첫 해돋이, 예약으로만 받아요</p>
+
+  <div class="slots">
+    <div class="slot">
+      <div class="day">🎄 크리스마스 크로플 와인 세트</div>
+      <div class="when">12/24(목) 저녁 · 12/25(금) 하루 종일</div>
+      <div class="price"><small>2인</small>49,000원</div>
+      <div class="more">생딸기 크로플 + 와인 플래터 + 와인 2잔<br>와인 대신 다른 음료로 바꿀 수 있어요 · 2시간 이용</div>
+      <button class="btn" type="button" data-pick="xmas">크리스마스 예약하기</button>
+    </div>
+    <div class="slot">
+      <div class="day">🌅 새해 첫 해돋이</div>
+      <div class="when">1/1(금) 07:00 입장 · 해 뜨는 시각 07:45경</div>
+      <div class="price"><small>1인</small>10,000원</div>
+      <div class="more">입장권 + 음료는 메뉴 가격으로 1인 1잔<br>선착순 30명 · 크로플 브런치 미리 주문 가능</div>
+      <button class="btn" type="button" data-pick="sun">해돋이 예약하기</button>
+    </div>
+  </div>
+  <p class="note">결제는 당일 매장에서 · 예약하지 않은 손님은 그 시간에 들어올 수 없어요</p>
+
+  <div class="card" id="book">
+    <h2>예약 신청</h2>
+    <div class="field"><span class="lab">무엇을 예약할까요</span><div class="seg" id="segKind"></div></div>
+    <div class="field"><span class="lab">시간</span><div class="chips" id="timeChips"></div></div>
+    <div class="field"><span class="lab">인원</span>
+      <div class="step"><button type="button" id="pMinus" aria-label="한 명 줄이기">−</button><output id="pOut">2명</output><button type="button" id="pPlus" aria-label="한 명 늘리기">+</button></div>
+    </div>
+    <div class="field" id="drinkField"><span class="lab">세트 음료</span><div class="chips" id="drinkChips"></div></div>
+    <div class="field" id="brField"><span class="lab">크로플 브런치 미리 주문 (선택)</span>
+      <div class="step"><button type="button" id="bMinus" aria-label="하나 줄이기">−</button><output id="bOut">0개</output><button type="button" id="bPlus" aria-label="하나 늘리기">+</button></div>
+    </div>
+    <div class="field"><label class="lab" for="nm">이름</label><input type="text" id="nm" maxlength="20" autocomplete="name" placeholder="예) 김웨이브"></div>
+    <div class="field"><label class="lab" for="memo">요청 사항 (선택)</label><textarea id="memo" maxlength="200" placeholder="예) 창가 자리면 좋겠어요"></textarea></div>
+    <div class="sum"><div class="l1" id="sum1">시간을 골라 주세요</div><div class="l2" id="sum2"></div><div class="l3" id="sum3"></div></div>
+    <label class="agree"><input type="checkbox" id="agree"><span>예약 시간에 맞춰 오고, 못 오면 전날까지 문자로 알려 드릴게요</span></label>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" type="button" id="go">문자로 예약 신청하기</button>
+    <a class="btn ghost" href="tel:01084068985">전화 문의 010-8406-8985</a>
+    <p class="small">문자를 보내 주시면 확인 후 확정 문자를 드려요</p>
+  </div>
+
+  <div class="card">
+    <h2>이용 안내</h2>
+    <ul class="info">
+      <li>주차 2시간 무료 (건물 내 다른 상가에서 등록하신 경우 최대 1시간만 추가 가능)</li>
+      <li>예약 시간 15분이 지나면 자리가 풀려요</li>
+      <li>광교 SK뷰레이크타워 A동 37층 3715호 (수원시 영통구 법조로 25)</li>
+    </ul>
+  </div>
+  <footer>웨이브랩스 37F · 010-8406-8985</footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <h3 id="mTitle">이 내용으로 문자 보내 주세요</h3>
+    <p>010-8406-8985로 보내 주시면 확인 후 확정 문자를 드려요</p>
+    <textarea id="mText" readonly></textarea>
+    <button class="btn" type="button" id="mCopy" style="margin-top:12px">내용 복사</button>
+    <button class="btn ghost" type="button" id="mClose">닫기</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var SB='https://gsnsroacvbibljpecizu.supabase.co/rest/v1/records';
+  var KEY='sb_publishable_eCxa1FC6BIp3L0FJwI9x5w_I-4LQ-hw';
+  var TEL='01084068985';
+  var K={
+    xmas:{name:'크리스마스 크로플 와인 세트',min:2,max:8,step:2,
+      times:['12/24(목) 17:00','12/24(목) 19:30','12/25(금) 12:00','12/25(금) 14:30','12/25(금) 17:00','12/25(금) 19:30']},
+    sun:{name:'새해 첫 해돋이',min:1,max:8,step:1,times:['1/1(금) 07:00 입장']}
+  };
+  var DRINK=['와인 2잔','와인 1 + 다른 음료 1','다른 음료 2잔'];
+  var q=new URLSearchParams(location.search);
+  var SRC=(q.get('s')||'연말이벤트페이지').slice(0,40), TEST=q.get('t')==='1';
+  var st={kind:'xmas',time:'',people:2,drink:DRINK[0],br:0,busy:{}};
+  var $=function(id){return document.getElementById(id)};
+  function won(n){return n.toLocaleString('ko-KR')+'원'}
+  function chip(t,on,dis,fn){var b=document.createElement('button');b.type='button';b.className='chip'+(on?' on':'');b.textContent=t;b.disabled=!!dis;if(!dis)b.addEventListener('click',fn);return b}
+  function fill(el,n){el.innerHTML='';n.forEach(function(x){el.appendChild(x)})}
+  function log(d){if(TEST)return;try{fetch(SB,{method:'POST',keepalive:true,headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id:'qr-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),kind:'qr',data:d})}).catch(function(){})}catch(e){}}
+  function total(){
+    if(st.kind==='xmas') return {t:(st.people/2)*49000, s:'세트 '+(st.people/2)+'개 ('+st.people+'명)'};
+    return {t:st.people*10000+st.br*15800, s:'입장권 '+st.people+'명'+(st.br?' + 브런치 '+st.br+'개':'')};
+  }
+  function render(){
+    var c=K[st.kind];
+    fill($('segKind'),['xmas','sun'].map(function(k){return chip(k==='xmas'?'🎄 크리스마스':'🌅 해돋이',st.kind===k,false,function(){pick(k)})}));
+    if(c.times.indexOf(st.time)<0) st.time=c.times.length===1?c.times[0]:'';
+    fill($('timeChips'),c.times.map(function(t){var b=st.busy[t];return chip(t+(b?' 마감':''),st.time===t,b,function(){st.time=t;render()})}));
+    st.people=Math.min(c.max,Math.max(c.min,st.people));
+    if(st.kind==='xmas'&&st.people%2) st.people++;
+    $('pOut').textContent=st.people+'명';
+    $('drinkField').style.display=st.kind==='xmas'?'':'none';
+    $('brField').style.display=st.kind==='sun'?'':'none';
+    fill($('drinkChips'),DRINK.map(function(d){return chip(d,st.drink===d,false,function(){st.drink=d;render()})}));
+    $('bOut').textContent=st.br+'개';
+    var tt=total();
+    $('sum1').textContent=st.time?(c.name+' · '+st.time+' · '+tt.s):'시간을 골라 주세요';
+    $('sum2').textContent=st.time?won(tt.t):'';
+    $('sum3').textContent=st.kind==='xmas'?'2시간 이용 · 결제는 당일 매장에서':'음료는 메뉴 가격으로 1인 1잔 별도 · 결제는 당일 매장에서';
+  }
+  function pick(k){st.kind=k;st.time='';st.people=k==='xmas'?2:1;st.br=0;render();$('book').scrollIntoView({behavior:'smooth'})}
+  document.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){pick(b.getAttribute('data-pick'))})});
+  $('pMinus').addEventListener('click',function(){st.people-=K[st.kind].step;render()});
+  $('pPlus').addEventListener('click',function(){st.people+=K[st.kind].step;render()});
+  $('bMinus').addEventListener('click',function(){st.br=Math.max(0,st.br-1);render()});
+  $('bPlus').addEventListener('click',function(){st.br=Math.min(8,st.br+1);render()});
+  function openSheet(t){$('mText').value=t;$('modal').classList.add('show')}
+  $('go').addEventListener('click',function(){
+    var nm=$('nm').value.trim(),e='';
+    if(!st.time)e='시간을 골라 주세요';else if(!nm)e='이름을 적어 주세요';else if(!$('agree').checked)e='안내에 동의해 주세요';
+    $('err').textContent=e;if(e)return;
+    var c=K[st.kind],tt=total(),memo=$('memo').value.trim();
+    var text='[웨이브랩스 37F 예약 신청]\n'+c.name+'\n'+st.time+' · '+tt.s+(st.kind==='xmas'?'\n음료: '+st.drink:'')+'\n예상 금액 '+won(tt.t)+(st.kind==='sun'?' (+음료 1인 1잔)':'')+'\n이름: '+nm+(memo?'\n요청: '+memo:'');
+    log({src:'연말예약신청',from:SRC,kind:st.kind,time:st.time,people:st.people,br:st.br});
+    var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(ios||/Android/i.test(ua)){location.href='sms:'+TEL+(ios?'&':'?')+'body='+encodeURIComponent(text);setTimeout(function(){openSheet(text)},800)}else openSheet(text);
+  });
+  $('mCopy').addEventListener('click',function(){var t=$('mText').value,b=$('mCopy');function ok(){b.textContent='복사했어요'}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){$('mText').select();document.execCommand('copy');ok()});else{$('mText').select();document.execCommand('copy');ok()}});
+  $('mClose').addEventListener('click',function(){$('modal').classList.remove('show');$('mCopy').textContent='내용 복사'});
+  try{if(!sessionStorage.getItem('wl_ev')){sessionStorage.setItem('wl_ev','1');log({src:SRC})}}catch(e){log({src:SRC})}
+  render();
+  fetch('busy.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){(j.busy||[]).forEach(function(t){st.busy[t]=1});render()}).catch(function(){});
+})();
+</script>
+</body>
+</html>
